@@ -1,0 +1,38 @@
+body{
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.estilo div{
+    position: absolute;
+    background: var(--vermelho);
+    clip-path: circle();
+    z-index: -1;
+
+}
+
+.circulo-esquerdo{
+    width: 860px;
+    height: 820px;
+    top: -35px;
+    left: -270px;
+}
+
+.circulo-p{
+    width: 600px;
+    height: 300px;
+
+    right: -100px;
+    bottom: -250px;
+}
+
+#cont{
+    display: flex;
+    align-items: center;
+    gap: 0 20px;
+}
+
+

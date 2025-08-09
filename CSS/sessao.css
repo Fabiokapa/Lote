@@ -1,0 +1,22 @@
+.estilo div{
+    position: absolute;
+    background: var(--vermelho);
+    clip-path: circle();
+    z-index: -1;
+
+}
+
+.circulo-g{
+    width: 860px;
+    height: 820px;
+    top: -35px;
+    right: -208px;
+}
+
+.circulo-p{
+    width: 600px;
+    height: 300px;
+
+    left: -100px;
+    bottom: -250px;
+}

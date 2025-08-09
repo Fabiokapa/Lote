@@ -1,0 +1,33 @@
+body{
+    background: linear-gradient(to right, #ff1111d7, #e7e5e5);
+    font-family: 'Source Sans Pro' ;
+}
+
+h1{
+    font-family: 'Roboto';
+}
+.conteudo{
+    background-color: #fff;
+    top: 36%;
+    left: 35%;
+    padding: 40px 40px;
+    border-radius: 15px;
+    position: fixed; 
+}
+
+a{
+    text-decoration: none;
+    color: #fff;
+}
+
+button{
+    border: none;
+    font-family: 'Source Sans Pro';
+    outline: none;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 30px;
+    padding: 10px 20px;
+    background: #ff1111d7;
+    border: 4px solid #e7e5e5;
+}

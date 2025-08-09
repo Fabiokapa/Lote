@@ -1,0 +1,158 @@
+@import "../fontawesome/css/all.css";
+
+:root{
+    --hover-menu:#e4e4e4;
+    --vermelho:#ff4343d7;
+    --fundo:#e7e5e5;
+    --branco:#fff;
+    --preta:#2D2E2E;
+
+    --azulEscuro:#385A64;
+    --fundo-modal:#eee;
+
+    --texto-preto:#000;
+    --texto-branco:#fff;
+   
+    --sombra:#0000001a;
+
+    --fund-tabela:#dadada;
+    --sub-tabela:#F1F1F1;
+
+    --font-topo:15px;
+    --font-normal:55px;
+    --font-min:35px;
+    --font-topo-min:13px;
+
+    --iconResponsi:26px;
+
+    --input-dorder-dark: #f82c2c46;
+    --input-border-light: #fc9393c5;
+
+    --input-bg-dark: #fc939380;
+    --input-bg-light: #fcd8d846;
+
+    --cards-preto: #161616;
+    --cards-branco: #fff;
+    --cards-font-color: #000000;
+    --first-card-font-color: #fff;
+
+    --h2-config-php-ttl-color: #000;
+    --modal-txts-color: #000;
+    --placeholder-input:#000;
+}
+
+*{
+    padding: 0;
+    margin: 0;
+    font-family:open sans;
+    box-sizing: border-box;
+}
+
+a{
+    text-decoration: none;
+    color: var(--branco);
+}
+
+h1, h2, h3, p, i, ul, ol{
+    padding: 0;
+    margin: 0;
+
+    list-style: none;
+}
+
+figure{
+    padding: 0;
+    margin: 0;
+}
+
+img{
+    width:100%;
+    object-fit: cover;
+}
+
+input,select{
+    outline: none;
+    border: none;
+    background: none;
+    color:var(--branco);
+
+    height: 40px;
+    padding: 0 14px;
+
+    color:var(--texto-preto);
+    font-size: 15px;
+    font-weight: 400;
+    font-family:'Source Sans Pro';
+}
+
+a{
+    text-decoration: none;
+    color:var(--branco);
+}
+
+.min{
+    width: 24px;
+}
+
+.icon{
+    width: 25px;
+}
+
+.iconmin{
+    width: 18px;
+}
+
+.iconMenu{
+    width: 29px;
+}
+
+.iconCard{
+    width: 64px;
+}
+
+.checkbox{
+    position:absolute;
+}
+
+label i{
+    color:#ffff00;
+    font-size: 9px;
+}
+
+label{
+
+    background-color:#888888;
+    border-radius: 50px;
+    cursor:pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap:9px;
+
+    padding: 5px;
+    position:relative;
+    height:15px;
+    width:30px;
+
+    transform: scale(1.6);
+}
+
+label .ball{
+
+    background-color:var(--preta);
+    border-radius: 50%;
+    position: absolute;
+    top:2px;
+    left:2px;
+
+    height:11px;
+    width: 11px;
+
+    transform: translatex(0px);
+    transition: .3s linear;
+}
+
+.checkbox:checked + label .ball{
+    transform: translateX(16px);
+}

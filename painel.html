@@ -1,0 +1,951 @@
+<?php
+    include("app/conexao.php");
+    include("app/query-db.php");
+    include("app/query-total.php");
+    session_start();
+
+    if (!isset($_SESSION["idu"])) {
+        header("Location: routes/iniciar-sessao.php");
+    }
+
+?>
+
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="CSS/reset.css">
+    <link rel="stylesheet" href="CSS/painel.css">
+    <link rel="stylesheet" href="CSS/media.css">
+    <link rel="stylesheet" href="fontawesome/css/all.css">
+    <link rel="shortcut icon" href="icons/favicon.png" type="image/x-icon">
+    <title>Painel Principal</title>
+   
+</head>
+<body>
+
+   <div class="conteiner-central">
+
+    <main>
+         <section class="section-menu">
+            <div class="menu">
+                <div class="logo">
+                        <h1>DHHAM</h1>
+                </div>
+
+                <form action="">
+                    <div class="formulario">
+                         <input type="search" placeholder="Pesquisar lotes...">
+                         <button type="submit"><img src="icons/busca.png" alt="" class="icon"></button>
+                    </div>
+               </form>
+
+                <nav>
+                        <ul class="item-menu-topo">
+                            <li>
+                                <div class="time-div">
+                                    <i class="fas fa-clock"></i>
+                                    <span style=" color:var(--branco)" >
+                                        <b id="horaDia" class="tempo"></b>
+                                            <span class="two-point">
+                                                :
+                                            </span>
+                                        <b id="minDia" class="tempo"></b>
+                                    </span>
+                                </div>
+                            </li>
+
+                            <li>
+                                <div class="logout-icon">
+                                    <a href="routes/logout.php"><figure class="bk"><img src="icons/encerrar.png" alt="" class="iconmin"></figure></a>
+                                     <p class="p-username"><?php echo $_SESSION['nome']; ?></p>
+                                </div>
+                            </li>
+
+                            <li>
+                                <div class="container_luz">
+                                    <input type="checkbox" class="checkbox" id="chk">
+                                    <label for="chk">
+                                        <i class="fas fa-sun"></i>
+                                        <i class=" fas fa-moon"></i>
+                                        <div class="ball"></div>
+                                    </label>
+                                </div>   
+                            </li>
+
+                            <li class="bkmenu">
+                                <div id="mobile"></div>
+                            </li>
+                           
+                        </ul>
+                </nav>
+        </div>
+
+         </section>
+
+        <section>
+              <div class="conteiner">
+
+                <div class="sub-conteiner">
+                        <div>
+                            <figure>
+                                <img src="fundo-painel.png" alt="">
+                            </figure>
+                        </div>
+
+                        <div class="title-banner">
+                            <h3>
+                                Departamento de Hurbanismo e Habitação
+                                da Adminstração Municipal
+                            </h3>
+                        </div>
+
+                </div>
+
+                <div class="conteiner-cards">
+                    
+                    <div class="sub-cards-item">
+                            <h2 class="vs-geral">Visão Geral</h2>
+                            <br>
+                            <div class="cards-item-p">
+
+                            <div class="ttl-lotes">
+                                    <p class="tt-p-important">TOTAL DE LOTES</p>
+                                    <span class="card">
+                                        <h2 id="tt-p-important">+ <?=$lote_all?></h2>
+                                        <i  id="tt-p-important" class="fas fa-map"> </i>
+                                    </span>
+                            </div>
+
+                            <div style="background: var(--cards-branco);">
+                                <p>TOTAL DE USUÁRIOS</p>
+
+                                <?php
+                                    $user_total = "SELECT * FROM usuario";
+                                    $ur = $conexao->query($user_total);
+                                    $user_all = mysqli_num_rows($ur);
+                                ?>
+
+                                <span class="card">
+                                    <h2><?=$user_all?></h2>
+                                    <i class="fas fa-user-circle"></i>
+                                </span>
+                            </div>
+
+                            <div class="ttl-funcionarios" style="background: var(--cards-branco);">
+                            <p>TOTAL DE FUNCIONÁRIOS</p>
+                            <?php
+                                
+                                $funcionario_all = "SELECT * FROM funcionario";
+                                $fc = $conexao->query($funcionario_all);
+                                $fc_all = mysqli_num_rows($fc);
+                            ?>
+                            <span class="card">
+                                <h2>+ <?=$fc_all?></h2>
+                                <i class="fas fa-users"></i>
+                            </span>
+                        </div>
+
+                            </div>
+
+                            <span id="btn-mais-lote">
+                                <p id="mais">Ver usuários</p>
+                                <img src="" alt="">
+                            </span>
+
+                    </div>
+
+                </div>
+
+              </div>
+             
+        </section>
+
+    </main>
+    
+    <aside>
+       <nav>
+            <ul class="menu-item">
+
+                <li>
+                     <span class="lado" id="span-home">
+                        <i class="fas fa-home"></i>
+                         <p>Inicio</p>
+                     </span>
+
+                </li>
+
+                
+               <li>
+                <span class="lado">
+                    <i class="fas fa-map"></i>
+                    <p>Quarteirão</p>
+                </span>
+
+                <ol>
+                     <li class="lado" id="btn-quarteirao">
+                        <i class="fas fa-plus-circle"></i>
+                         <p>Adicionar</p>
+                     </li>
+
+                     <li class="lado" id="btnlistar-quarteirao">
+                     <i class="fas fa-eye"></i>
+                        <p>Ver</p>
+                    </li>
+                </ol>
+           </li>
+
+               <li>
+                    <span class="lado">
+                        <i class="fas fa-map"></i>
+                        <p>Lotes</p>
+                    </span>
+
+                    <ol>
+                         <li class="lado" id="btn-lote">
+                            <i class="fas fa-plus-circle"></i>
+                             <p>Adicionar</p>
+                         </li>
+
+                         <li class="lado" id="btn-listar">
+                         <i class="fas fa-eye"></i>
+                            <p>Ver</p>
+                        </li>
+                    </ol>
+               </li>
+
+               <li>
+                <span class="lado">
+                    <i class="fas fa-users"></i>
+                    <p>Funcionários</p>
+                </span>
+
+                <ol>
+                     <li class="lado" id="btn-funcionario">
+                        <i class="fas fa-plus-circle"></i>
+                         <p>Adicionar</p>
+                     </li>
+
+                     <li class="lado" id="btn-listFuncionario">
+                        <i id="eye-i" class="fas fa-eye"></i>
+                        <p id="funcionario-p">Ver</p>
+                    </li>
+                </ol>
+               </li>
+           
+                <li>
+                    <span class="lado">
+                        <i class="fas fa-user-plus"></i>
+                        <p>Solicitantes</p>
+                    </span>
+
+                    <ol>
+                        <li class="lado" id="btn-add-Concor">
+                            <i class="fas fa-plus-circle"></i>
+                            <p>Adicionar</p>
+                        </li>
+
+                        <li class="lado" id="btn-concorrente">
+                            <i id="eye-i" class="fas fa-eye"></i>
+                            <p>Ver</p>
+                        </li>
+                    </ol>
+                </li>
+
+                <li>
+                    <span class="lado">
+                        <i class="fas fa-user-circle"></i>
+                        <p>Usuarios</p>
+                    </span>
+
+                    <ol>
+                        <li class="lado" id="btn-usuario">
+                            <i class="fas fa-eye"></i>
+                            <p>Ver</p>
+                        </li>
+                    </ol>
+                </li>
+
+                <li>
+                    <span class="lado">
+                        <i class=" fas fa-map-signs"></i>
+                        <p>Terreno</p>
+                    </span>
+
+                    <ol>
+                        <li class="lado"  id="btn-terreno">
+                            <i class="fas fa-plus-circle"></i>
+                            <p>Adicionar</p>
+                        </li>
+
+                        <li class="lado"  id="btn-ListTerreno">
+                            <i class="fas fa-eye"></i>
+                            <p>Ver</p>
+                        </li>
+                    </ol>
+               </li>
+
+            </ul>
+       </nav>
+    </aside>
+
+    <footer>
+
+         <!-- Adicionar Quarteirão-->
+         <section>
+            <div class="conteiner-modal quarteirao">
+                   <div class="modal-quarteirao"> 
+                        <div>
+                            <span>
+                                <img src="icons/fechar.png" alt="" id="fechar" class="icon">
+                            </span>
+                        </div>
+
+                        <h2 class="title-modal">Adicionar Quarteirão</h2>
+
+                        <form action="app/add-quarteirao.php" method="POST">
+                               <div>
+                                    <div>
+                                            <img src="icons/details.png" alt="" class="min">
+                                            <input type="text" placeholder="Nome do quarteirão" name="nome">
+                                    </div>
+
+                                    <div>
+                                            <img src="icons/details.png" alt="" class="min">
+                                            <input type="text" placeholder="Descrição do quarteirão" name="descricao">
+                                    </div>
+
+                                    <div>
+                                            <img src="icons/totallotes.png" alt="" class="min">
+                                            <input type="text" placeholder="Quantidade de lotes" name="qtd_lotes">
+                                    </div>
+                                </div>
+                                <div class="entrar">
+                                    <input type="submit" value="Salvar">
+                                </div>
+
+                        </form>
+                   </div>
+            </div>
+         </section>
+
+        <!-- Listar Quarteirão-->
+        <section>
+            <div class="conteiner-modal ListarQuarteirao">
+                    <div class="modal-List-Quarteirao"> 
+                            <div>
+                                <span>
+                                    <img src="icons/fechar.png" alt="" id="fechar" class="icon">
+                                </span>
+                            </div>
+    
+                            <h2 class="title-modal">Quarteirões Cadastrados</h2>
+    
+                            <div class="table-listar">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>Nome</th> <th>Descrição do Lote</th> <th>Quantidade de Lotes</th> <th>Opções</th>
+                                        </tr>
+                                    </thead>
+    
+                                    <tbody>
+                                        <?php
+                                            if ($view_qt->num_rows > 0) {
+                                                while ($render_qt = $view_qt->fetch_assoc()) {
+                                        ?>
+                                        
+                                        <tr>
+                                            <td><?php echo $render_qt['nome'] ?></td> <td><?php echo $render_qt['descricao'] ?></td>
+                                            <td><b><?php echo $render_qt['qtd_lotes'] ?></b></td>  
+                                        </tr>
+
+                                        <?php   }
+                                            }
+                                        ?>
+                                    </tbody>
+                                </table>
+                            </div>                
+                    </div>
+            </div>
+        </section>
+
+        <!-- Adicionar Lote-->
+        <section>
+            <div class="conteiner-modal Adicionar">
+                    <div class="modal-add-lote"> 
+                            <div>
+                                <span>
+                                    <img src="icons/fechar.png" alt="" id="fechar-add-lote" class="icon">
+                                </span>
+                            </div>
+                            
+
+                            <form action="app/add-lote.php" method="POST">
+    
+                            <h2 class="title-modal">Adicionar lote</h2>
+                             
+                            <div class="second-title-modal">
+                                    <h2>Propriedades do Lote</h2>
+                            </div> 
+
+                            <div class="modal-item">
+
+                                <div>
+                                    <select name="idq" id="" required>
+                                        <option selected>Selecione um quarteirão</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <img src="icons/canto.png" alt="" class="min">
+                                    <input type="text" placeholder="Canto 1" name="canto1">
+                                </div>
+
+                                <div>
+                                    <img src="icons/canto.png" alt="" class="min">
+                                    <input type="text" placeholder="Canto 2" name="canto2">
+                                </div>
+
+                                <div>
+                                    <img src="icons/canto.png" alt="" class="min">
+                                    <input type="text" placeholder="Canto 3" name="canto3">
+                                </div>
+
+                                <div>
+                                    <img src="icons/canto.png" alt="" class="min">
+                                    <input type="text" placeholder="Canto 4" name="canto4">
+                                </div>
+
+                                <br><br>
+                                <br>
+
+
+                                <div>
+                                    <img src="icons/details.png" alt="" class="min">
+                                    <input type="text" placeholder="Descrição do lote" name="descricao">
+                                </div>
+                                    
+                            </div>
+                            
+                                
+                            <div class="entrar">
+                                <input type="submit" value="Salvar">
+                            </div>
+
+                            </form>
+                            
+                    </div>
+            </div>
+        </section>
+
+          <!-- Listar Lote-->
+          <section>
+            <div class="conteiner-modal ListarLote">
+                <div class="modal-listar-lote">
+
+                    <div class="lote-topo">
+                        <h2 class="title-modal">Lotes Cadastrados</h2>
+                        <span>
+                            <img src="icons/fechar.png" alt="" class="icon" id="fechar-listar-lote">
+                      </span>
+                    </div>
+
+                    <div class="table-lote">
+
+                         <div class="tablelote">
+                            <table>
+                                <thead>
+                                    <tr>
+                                         <th>Descrição do Lote</th> <th>Canto 1</th> <th>Canto 2</th> 
+                                         <th>Canto 3</th> <th>Canto 4</th> <th>Opções</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <?php
+                                        if ($view_lote->num_rows > 0) {
+                                            while ($render_lote = $view_lote->fetch_assoc()) {
+                                    ?>
+                                    <tr>
+                                         <td><?php echo $render_lote['descricao'] ?></td> <td><?php echo $render_lote['canto1'] ?></td>
+                                         <td><?php echo $render_lote['canto2'] ?></td><td><?php echo $render_lote['canto3'] ?></td>
+                                         <td><?php echo $render_lote['canto4'] ?></td>    
+                                    </tr>
+                                    <?php
+                                            }
+                                        }
+                                    ?>
+                                </tbody>
+                            </table>
+                         </div>
+
+                         <div class="conteiner-lote">
+
+                             <div class="item-lote">
+                                <span>
+                                     <h4>Hoje</h4>
+                                     <figure><img src="icons/calend.png" alt="" class="min"></figure>
+                                </span>
+                                <div>
+                                    <h2>+<?=$today_total_save ?></h2>
+                                    <figure><img src="icons/raio.png" alt="" class="iconmin"> <p>Actualizado em tempo real</p></figure>
+                                </div>
+                             </div>
+
+                             <div class="item-lote">
+                                <span>
+                                     <h4>Ontem</h4>
+                                     <figure><img src="icons/calend.png" alt="" class="min"></figure>
+                                </span>
+                                <div>
+                                    <h2><?=$after_total_save?></h2>
+                                    <figure><img src="icons/raio.png" alt="" class="iconmin"> <p>Actualizado em tempo real</p></figure>
+                                </div>
+                             </div>
+
+                             <div class="item-lote">
+                                <span>
+                                     <h4>Total de Lotes</h4>
+                                     <figure><img src="icons/calend.png" alt="" class="min"></figure>
+                                </span>
+                                <div>
+                                    <h2><?=$lote_all?></h2>
+                                    <figure><img src="icons/raio.png" alt="" class="iconmin"> <p>Actualizado em tempo real</p></figure>
+                                </div>
+                             </div>
+
+                         </div>
+
+                    </div>
+
+                </div>
+            </div>
+          </section>
+
+          <!-- Funcionario-->
+         <section>
+            <div class="conteiner-modal Funcionario">
+                   <div class="modal-funcionario"> 
+                        <div>
+                            <span>
+                                <img src="icons/fechar.png" alt="" id="fechar-funcionario" class="icon">
+                            </span>
+                        </div>
+
+                        <h2 class="title-modal">Adicionar Funcionário</h2>
+
+                        <form action="app/add-funcionario.php" method="POST">
+                                <div>
+
+                                    <div>
+                                        <img src="icons/bi.png" alt="" class="min">
+                                        <input type="number" name="n_agente" placeholder="Numero de agente">
+                                    </div>
+
+                                    <div>
+                                        <img src="icons/user-male.png" alt="" class="min">
+                                        <input type="text" name="nome" placeholder="Nome">
+                                    </div>
+
+                                    <div>
+                                        
+                                        <input type="text" name="categoria" placeholder="Categoria">
+                                    </div>
+
+                                    <div>
+                                        <img src="icons/coordenada.png" alt="" class="min">
+                                        <input type="text" name="morada" placeholder="Morada">
+                                    </div>
+
+                                    <div>
+                                        <img src="icons/gender.png" class="min">
+                                        <select name="genero">
+                                            <option disabled selected>Selecione seu Sexo</option>
+                                            <option value="Masculino">Masculino</option>
+                                            <option value="Femenino">Femenino</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <img src="icons/phone.png" alt="" class="min">
+                                        <input type="text" name="telefone" placeholder="Telefone">
+                                    </div>
+
+                                    <div>
+                                        <input type="text" name="seccao" placeholder="Secção">
+                                    </div>
+
+                                    <div>
+                                        <img src="icons/bi.png" alt="" class="min">
+                                        <input type="text" name="bi_numero" placeholder="BI">
+                                    </div>
+                                 
+                                    <input type="hidden" name="">
+                                   
+                                </div>
+
+                                <div class="entrar">
+                                    <input type="submit" value="Salvar">
+                                </div>
+
+                        </form>
+                   </div>
+            </div>
+         </section>
+
+        <!-- Listar Funcionario-->
+        <section>
+        <div class="conteiner-modal Listar-funcionario">
+                <div class="modal-listar-lote"> 
+                        <div>
+                            <span>
+                                <img src="icons/fechar.png" alt="" id="fechar-listFuncionario" class="icon">
+                            </span>
+                        </div>
+
+                        <h2 class="title-modal">Listar Funcionários</h2>
+
+                        <div class="table-listar">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Nº de Agente</th> <th>Nome</th> <th>Categoria</th> <th>Morada</th> <th>Gênero</th>
+                                        <th>Telefone</th>  <th>Secção</th> <th>Nº de BI</th> <th>Opções</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+                                    <?php 
+                                        if ($view_func->num_rows > 0) {
+                                            while ($render_func = $view_func->fetch_assoc()) {
+                                            ?>
+                                    
+                                                <tr>
+                                                    <td><?php echo $render_func['n_agente']; ?></td> <td><?php echo $render_func['nome']; ?></td> <td><?php echo $render_func['categoria']; ?>
+                                                    <td><?php echo $render_func['morada']; ?></td><td><?php echo $render_func['genero']; ?></td><td><?php echo $render_func['telefone']; ?></td>
+                                                    <td><?php echo $render_func['seccao']; ?></td><td><?php echo $render_func['bi_numero']; ?></td>    
+                                                </tr>
+                                                
+                                    <?php }
+                                        }
+                                    ?>
+                                </tbody>
+                            </table>
+                        </div>                
+                </div>
+        </div>
+        </section>
+
+        <!-- Adicionar Concorrente-->
+        <section>
+            <div class="conteiner-modal add-concorrente">
+                    <div class="modal-add-concorrente"> 
+
+                        <div>
+                            <span>
+                                <img src="icons/fechar.png" alt="" id="fechar-add-concorrente" class="icon">
+                            </span>
+                        </div>
+
+                        <form action="">
+    
+                            <h2 class="title-modal">Adicionar Solicitante</h2>
+    
+                            <div class="grupo-form">
+
+                                <fieldset>
+
+                                    <legend>Dados Lote</legend>
+
+                                    <div>
+                                        <img src="icons/localiza.png" alt="" class="min">
+                                        <input type="text" placeholder="Descrição">
+                                    </div>
+        
+                                    <div>
+                                        <img src="icons/dimensao.png" alt="" class="min">
+                                        <input type="text" placeholder="Canto 1" name="">
+                                    </div>
+        
+                                    <div>
+                                        <img src="icons/dimensao.png" alt="" class="min">
+                                        <input type="text" placeholder="Canto 2" name="">
+                                    </div>
+        
+                                    <div>
+                                        <img src="icons/dimensao.png" alt="" class="min">
+                                        <input type="text" placeholder="Canto 3" name="">
+                                    </div>
+        
+                                    <div>
+                                        <img src="icons/dimensao.png" alt="" class="min">
+                                        <input type="text" placeholder="Canto 4" name="">
+                                    </div>
+        
+                                    <div>
+                                        <img src="icons/qualidade.png" alt="" class="min">
+                                        <input type="text" placeholder="IDS">
+                                    </div>
+        
+                                    <div>
+                                        <img src="icons/qualidade.png" alt="" class="min">
+                                        <input type="text" placeholder="IDQ">
+                                    </div>
+        
+                                    <div>
+                                        <img src="icons/qualidade.png" alt="" class="min">
+                                        <input type="text" placeholder="IDQP">
+                                    </div>
+        
+                                    <input type="hidden" name="">
+        
+                                </fieldset>
+                            
+                                <fieldset>
+
+                                    <legend>Quarteirão</legend>
+
+                                    <div>
+                                        <img src="icons/localiza.png" alt="" class="min">
+                                        <input type="text" placeholder="Quantidade de Lotes">
+                                    </div>
+        
+                                    <div>
+                                        <img src="icons/dimensao.png" alt="" class="min">
+                                        <input type="text" placeholder="Descrição" name="">
+                                    </div>
+        
+                                </fieldset>
+    
+                            </div>
+    
+                            <div class="entrar">
+                                <input type="submit" value="Adicionar">
+                                <img src="icons/certo.png" alt="" class="iconmin">
+                            </div>
+                            
+                        </form>
+                            
+                    </div>
+            </div>
+        </section>
+
+        <!-- Listar Concorrente-->
+         <section>
+            <div class="conteiner-modal Concorrentes">
+                <div class="modal-concorrentes ">
+
+                    <div class="lote-topo">
+                        <h2 class="title-modal">Solicitantes Cadastrados</h2>
+                        <span>
+                            <img src="icons/fechar.png" alt="" class="icon" id="fechar-concorrente">
+                      </span>
+                    </div>
+
+                </div>
+            </div>
+         </section>
+
+        <!-- Listar Usuarios-->
+        <section>
+        <div class="conteiner-modal usuarios">
+            <div class="modal-usuarios ">
+
+                <div>
+                    <span>
+                        <img src="icons/fechar.png" alt="" id="fechar" class="icon">
+                    </span>
+                </div>
+
+                <h2>Usuarios</h2>
+
+                <div class="table-listar">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Nome Usuário</th> <th>Email</th> <th>Senha</th> 
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>M1000</td> <td>M1000@gmail.com</td> <td>5921</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>     
+
+            </div>
+        </div>
+        </section>
+
+        <!-- Adicionar Terreno-->
+        <section>
+            <div class="conteiner-modal  terreno">
+                    <div class="modal-add-terreno"> 
+
+                        <div>
+                            <span>
+                                <img src="icons/fechar.png" alt="" id="fechar" class="icon">
+                            </span>
+                        </div>
+
+                        <form action="app/add-terreno.php" method="POST">
+    
+                            <h2 class="title-modal">Adicionar Terreno</h2>
+
+                            <div class="grupo-form">
+                                <div class="second-title-modal">
+                                        <h2>Dados do Proprietário</h2>
+                                </div>  
+
+                                <div class="all-groups">
+
+                                  
+                                <div>
+                                        <img src="icons/user-male.png" alt="" class="min">
+                                        <input type="text" placeholder="Nome" name="nome">
+                                    </div>
+        
+                                    <div>
+                                        <img src="icons/bi.png" alt="" class="min">
+                                        <input type="text" placeholder="BI" name="bi_numero">
+                                    </div>
+
+                                    <div>
+                                        <img src="icons/localiza.png" alt="" class="min">
+                                        <input type="text" placeholder="Morada" name="morada">
+                                    </div>
+
+                                    <div>
+                                        <img src="icons/gender.png" alt="" class="min">
+                                        <select name="genero" id="">
+                                            <option disabled selected>Selecione seu Sexo</option>
+                                            <option value="Masculino">Masculino</option>
+                                            <option value="Femenino">Femenino</option>
+                                        </select>
+                                    </div>
+
+                                    <div>
+                                        <img src="icons/phone.png" alt="" class="min">
+                                        <input type="text" placeholder="Telefone" name="telefone">
+                                    </div>
+
+                                    
+                                </div>
+                            
+                                <div class="second-title-modal">
+                                        <h2>Dados do Terreno</h2>
+                                </div>
+
+                                <div class="all-groups">
+
+                                <div>
+                                        <img src="icons/maps.png" alt="" class="min">
+                                        <input type="text" placeholder="Bairro" name="bairro">
+                                    </div>
+        
+
+                                    <div>
+                                        <img src="icons/dimensao.png" alt="" class="min">
+                                        <input type="text" placeholder="Canto 1" name="canto1">
+                                    </div>
+        
+                                    <div>
+                                        <img src="icons/dimensao.png" alt="" class="min">
+                                        <input type="text" placeholder="Canto 2" name="canto2">
+                                    </div>
+        
+                                    <div>
+                                        <img src="icons/dimensao.png" alt="" class="min">
+                                        <input type="text" placeholder="Canto 3" name="canto3">
+                                    </div>
+        
+                                    <div>
+                                        <img src="icons/dimensao.png" alt="" class="min">
+                                        <input type="text" placeholder="Canto 4" name="canto4">
+                                    </div>
+
+                                    <div>
+                                        <img src="icons/details.png" alt="" class="min">
+                                        <input type="text" placeholder="Descrição" name="descricao">
+                                    </div>
+        
+                                    <input type="hidden" name="" placeholder="">
+        
+                                    <input type="hidden" name="">
+
+                                    <div id="add-terreno">
+                                        <input type="submit" value="Adicionar">
+                                    </div>
+        
+                            </div>
+    
+                            </div>
+                            
+                        </form>
+                            
+                    </div>
+            </div>
+        </section>
+
+        <!-- Listar Terreno-->
+        <section>
+        <div class="conteiner-modal listar-terreno">
+            <div class="modal-usuarios ">
+
+                <div>
+                    <span>
+                        <img src="icons/fechar.png" alt="" id="fechar" class="icon">
+                    </span>
+                </div>
+
+                <h2 class="title-modal">Terrenos Cadastrados</h2>
+
+                <div class="table-listar">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Bairro</th> <th>Data de cadastro</th> <th>Canto 1</th> 
+                                <th>Canto 2</th> <th>Canto 3</th> <th>Canto 4</th> <th>Descrição</th>
+                                <th>Opção</th>  
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <?php
+                                if ($view_terr->num_rows > 0) {
+                                    while ($render_terr = $view_terr->fetch_assoc()) {
+                            ?>
+                        
+                            <tr>
+                                <td><?php echo $render_terr['bairro'] ?></td><td><?php echo $render_terr['data'] ?></td>
+                                <td><?php echo $render_terr['canto1'] ?></td><td><?php echo $render_terr['canto2'] ?></td>
+                                <td><?php echo $render_terr['canto3'] ?></td><td><?php echo $render_terr['canto4'] ?></td>
+                                <td><?php echo $render_terr['descricao'] ?></td> 
+                                <td><a href="routes/p-terreno?=id_p.php"><img src="icons/more.png"></a></td>
+                            </tr>
+
+                            <?php        }
+                                }
+                            ?>
+                        </tbody>
+                    </table>
+                </div>     
+
+            </div>
+        </div>
+        </section>
+
+    </footer>
+      
+   </div>
+
+
+    
+   <script src="JS/Painel.js"></script>
+   <script src="JS/Tema.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+body{
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+}
+
+.container-central 
+.conteiner-formulario{
+    margin: 20px;
+    font-family: roboto;
+}
+
+.conteiner-formulario h1{
+    margin-top: 50px;
+    text-align: center;
+    font-size: 35px;
+}
+
+.conteiner-formulario h2{
+    font-weight:300;
+}
+
+.conteiner-formulario 
+.formulario{
+    background:var(--branco);
+    width: 400px;
+    box-shadow: 2px 8px 12px rgba(90, 90, 90, 0.541);
+    min-height: 400px;
+    margin: 40px 0;
+    padding: 20px;
+    border-radius: 25px;
+}
+
+.img-sessao{
+    width: 340px;
+    position: absolute;
+    top: 300px;
+    left: 20px;
+    z-index: -1;
+}
+
+.img-conta{
+    width: 350px;
+    position: absolute;
+    top: 200px;
+    right: 0;
+    z-index: -1;
+}
+
+form div{
+    display: flex;
+    align-items: center;
+    background:#ff111140;
+    border-radius: 28px;
+
+    margin: 25px auto;
+    padding: 0 0 0 15px;
+    width: 100%;
+}
+
+
+form{
+    text-align:center;
+    padding: 20px 10px;
+}
+
+form h2{
+    color: var(--sinzaFraco);
+}
+
+::placeholder{
+    font-size:14px;
+    font-weight: 100;
+}
+
+input{
+    border: none;
+    color: #655151;
+    font-weight: bold;
+    outline: none;
+    background: none;
+    border-radius: 28px;
+
+    width:100%;
+    height: 40px;
+
+    padding: 0 8px;
+    font-size: 16px;
+}
+
+.entrar{
+    display: flex;
+    align-items: center;
+    font-family: 'Roboto';
+    flex-direction: column;
+    gap: 20px 0;
+}
+
+input[type="submit"]{
+    width: 200px;
+    font-family: 'Roboto';
+    margin-top: 8px;
+    height: 46px;
+    background:var(--vermelho);
+    border-radius: 23px;
+    font-size: 18px;
+    border: 1px solid #fff;
+    cursor: pointer;
+    box-shadow: 2px 2px 8px #57575752;
+    color: #fff;
+}
+
+span a{
+    width: 220px;
+    background:#655151;
+    padding: 12px 14px;
+    font-weight: bold;
+    border-radius: 36px;
+    font-size: 18px;
+    font-family: 'Roboto';
+    border: 3px solid #e5e5e5;
+    box-shadow: 1px 2px 8px #00000022;
+}
